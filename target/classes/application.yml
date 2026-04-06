@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: finance-backend
+  profiles:
+    active: dev   # Switch to 'prod' for PostgreSQL
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+app:
+  jwt:
+    secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970   # Change in prod!
+    expiration-ms: 86400000   # 24 hours
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+logging:
+  level:
+    com.finance.backend: DEBUG
+    org.springframework.security: INFO
